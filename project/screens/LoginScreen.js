@@ -41,26 +41,20 @@ export default function LoginScreen({
       return;
     }
 
-    signInWithEmailAndPassword(
-      auth,
-      email,
-      password
-    )
-      .then(() => {
+signInWithEmailAndPassword(auth, email, password)
 
-        Alert.alert(
-          'Success',
-          `Welcome ${email}`
-        );
-      })
+  .then((userCredential) => {
 
-      .catch(() => {
+    navigation.replace('Main', {
+      user: userCredential.user,
+    });
 
-        Alert.alert(
-          'Login Error',
-          'Invalid email or password'
-        );
-      });
+  })
+
+  .catch((error) => {
+    Alert.alert('Login Error', 'Invalid Email or Password');
+  });
+  
   };
 
   return (

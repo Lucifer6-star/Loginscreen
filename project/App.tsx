@@ -4,6 +4,8 @@ import { NavigationContainer } from '@react-navigation/native';
 
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 
+import AppNavigator from './navigation/AppNavigator';
+
 import LoginScreen from './screens/LoginScreen';
 
 import RegisterScreen from './screens/RegisterScreen';
@@ -32,8 +34,14 @@ export default function App() {
           component={RegisterScreen}
         />
 
+        <Stack.Screen
+          name="Main"
+          component={AppNavigator}
+        />
+
       </Stack.Navigator>
 
     </NavigationContainer>
+
   );
 }
