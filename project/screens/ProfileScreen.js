@@ -7,9 +7,12 @@ import {
   Image,
   TouchableOpacity,
   ActivityIndicator,
-  SafeAreaView,
   ScrollView,
 } from 'react-native';
+
+import {
+  SafeAreaView,
+} from 'react-native-safe-area-context';
 
 import Ionicons from '@react-native-vector-icons/ionicons';
 
@@ -80,7 +83,7 @@ export default function ProfileScreen({ navigation }) {
 
     <SafeAreaView style={styles.container}>
 
-      {/* Header */}
+      
       <View style={styles.header}>
 
         <TouchableOpacity
@@ -107,7 +110,7 @@ export default function ProfileScreen({ navigation }) {
         showsVerticalScrollIndicator={false}
       >
 
-        {/* Profile Image */}
+       
         <View style={styles.imageContainer}>
 
           <Image
@@ -119,7 +122,7 @@ export default function ProfileScreen({ navigation }) {
 
         </View>
 
-        {/* User Name */}
+        
         <Text style={styles.userName}>
           {userData.name || 'User'}
         </Text>
@@ -128,7 +131,7 @@ export default function ProfileScreen({ navigation }) {
           {userData.email || auth.currentUser?.email}
         </Text>
 
-        {/* Info Card */}
+        
         <View style={styles.card}>
 
           <ProfileItem
@@ -155,8 +158,10 @@ export default function ProfileScreen({ navigation }) {
 
         </View>
 
-        {/* Logout Button */}
-        <TouchableOpacity style={styles.logoutButton}>
+        
+        <TouchableOpacity style={styles.logoutButton}
+        onPress={() => navigation.replace('Login')}
+        >
 
           <Ionicons
             name="log-out-outline"
@@ -176,7 +181,7 @@ export default function ProfileScreen({ navigation }) {
   );
 }
 
-/* Reusable Profile Item */
+
 function ProfileItem({
   icon,
   label,
@@ -232,7 +237,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingHorizontal: 20,
     paddingVertical: 15,
-    backgroundColor: '#4A90E2',
+    backgroundColor: '#7876aaff',
     borderBottomLeftRadius: 25,
     borderBottomRightRadius: 25,
     elevation: 5,

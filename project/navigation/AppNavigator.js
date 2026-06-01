@@ -17,7 +17,7 @@ const Tab = createBottomTabNavigator();
 const Drawer = createDrawerNavigator();
 
 
-// Bottom Tabs
+
 function BottomTabs() {
 
   return (
@@ -72,7 +72,7 @@ function BottomTabs() {
 }
 
 
-// Drawer Navigator
+
 export default function AppNavigator() {
 
   return (

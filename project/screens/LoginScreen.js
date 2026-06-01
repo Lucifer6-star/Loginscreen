@@ -45,9 +45,7 @@ signInWithEmailAndPassword(auth, email, password)
 
   .then((userCredential) => {
 
-    navigation.replace('Main', {
-      user: userCredential.user,
-    });
+    navigation.replace('Main');
 
   })
 

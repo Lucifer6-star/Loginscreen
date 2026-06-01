@@ -84,7 +84,7 @@ export default function HomeScreen({
 
     <View style={styles.container}>
 
-      {/* Header */}
+      
       <View style={styles.header}>
 
         <TouchableOpacity
@@ -108,7 +108,7 @@ export default function HomeScreen({
 
       </View>
 
-      {/* Center Content */}
+      
       <View style={styles.center}>
 
         <Text style={styles.welcome}>
@@ -141,7 +141,7 @@ const styles = StyleSheet.create({
   header: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#4A90E2',
+    backgroundColor: '#7876aaff',
     paddingHorizontal: 20,
     paddingVertical: 18,
     borderBottomLeftRadius: 25,

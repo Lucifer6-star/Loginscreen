@@ -1,26 +1,106 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 
 import {
   View,
   Text,
   TouchableOpacity,
   StyleSheet,
+  Image,
 } from 'react-native';
+
+import { auth, db } from '../../firebaseConfig';
+
+import {
+  doc,
+  getDoc,
+} from 'firebase/firestore';
 
 export default function CustomDrawer({
   navigation,
 }) {
 
+  const [userName, setUserName] = useState('');
+  const [userEmail, setUserEmail] = useState('');
+  const [userImage, setUserImage] = useState('');
+
+  useEffect(() => {
+
+    const fetchUserData = async () => {
+
+      try {
+
+        const currentUser = auth.currentUser;
+
+        if (currentUser) {
+
+          const userRef = doc(
+            db,
+            'users',
+            currentUser.uid
+          );
+
+          const userSnap = await getDoc(userRef);
+
+          if (userSnap.exists()) {
+
+            const userData = userSnap.data();
+
+            setUserName(userData.name || '');
+            setUserEmail(userData.email || '');
+
+            
+            setUserImage(
+              userData.image ||
+              'https://cdn-icons-png.flaticon.com/512/3135/3135715.png'
+            );
+
+          }
+
+        }
+
+      } catch (error) {
+
+        console.log(error);
+
+      }
+
+    };
+
+    fetchUserData();
+
+  }, []);
+
   return (
 
     <View style={styles.container}>
 
-      {/* Title */}
-      <Text style={styles.title}>
-        Menu
-      </Text>
 
-      {/* Home */}
+<View style={styles.userSection}>
+
+<Image
+  source={{
+    uri:
+      userImage ||
+      'https://cdn-icons-png.flaticon.com/512/3135/3135715.png',
+  }}
+  style={styles.avatar}
+/>
+
+  <View style={styles.userInfo}>
+
+    <Text style={styles.title}>
+      {userName || 'User'}
+    </Text>
+
+    <Text style={styles.email}>
+      {userEmail}
+    </Text>
+
+  </View>
+
+</View>
+
+     
       <TouchableOpacity
         style={styles.button}
         onPress={() =>
@@ -34,7 +114,7 @@ export default function CustomDrawer({
         </Text>
       </TouchableOpacity>
 
-      {/* Profile */}
+     
       <TouchableOpacity
         style={styles.button}
         onPress={() =>
@@ -48,7 +128,7 @@ export default function CustomDrawer({
         </Text>
       </TouchableOpacity>
 
-      {/* Logout */}
+      
       <TouchableOpacity
         style={[styles.button, styles.logout]}
         onPress={() => navigation.replace('Login')}
@@ -59,6 +139,7 @@ export default function CustomDrawer({
       </TouchableOpacity>
 
     </View>
+
   );
 }
 
@@ -66,34 +147,87 @@ const styles = StyleSheet.create({
 
   container: {
     flex: 1,
-    padding: 20,
-    backgroundColor: '#fff',
+    backgroundColor: '#F5F7FB',
+    paddingHorizontal: 20,
+    paddingTop: 40,
   },
 
-  title: {
-    fontSize: 30,
-    fontWeight: 'bold',
-    marginTop: 50,
-    marginBottom: 40,
-    color: '#000',
-  },
+userSection: {
+  backgroundColor: '#7876aaff',
+  borderRadius: 20,
+  padding: 18,
+  marginBottom: 30,
 
+  flexDirection: 'row',
+  alignItems: 'center',
+
+  shadowColor: '#000',
+  shadowOffset: {
+    width: 0,
+    height: 4,
+  },
+  shadowOpacity: 0.15,
+  shadowRadius: 6,
+
+  elevation: 8,
+},
+
+avatar: {
+  width: 70,
+  height: 70,
+  borderRadius: 35,
+  borderWidth: 2,
+  borderColor: '#fff',
+},
+
+userInfo: {
+  marginLeft: 15,
+  flex: 1,
+},
+
+title: {
+  fontSize: 20,
+  fontWeight: '700',
+  color: '#fff',
+},
+
+email: {
+  fontSize: 13,
+  color: '#E5E5E5',
+  marginTop: 4,
+},
+
+  
   button: {
-    backgroundColor: '#4A90E2',
-    padding: 15,
-    borderRadius: 12,
-    marginBottom: 20,
+    backgroundColor: '#fff',
+    paddingVertical: 16,
+    paddingHorizontal: 18,
+    borderRadius: 16,
+    marginBottom: 18,
+
+    flexDirection: 'row',
+    alignItems: 'center',
+
+    shadowColor: '#000',
+    shadowOffset: {
+      width: 0,
+      height: 2,
+    },
+    shadowOpacity: 0.08,
+    shadowRadius: 4,
+
+    elevation: 4,
   },
 
   logout: {
-    backgroundColor: '#E74C3C',
-    marginTop: 20,
+    backgroundColor: '#FF4B5C',
+    marginTop: 25,
   },
 
   text: {
-    color: '#fff',
-    fontSize: 18,
-    fontWeight: 'bold',
+    color: '#222',
+    fontSize: 17,
+    fontWeight: '600',
   },
 
 });
