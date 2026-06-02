@@ -81,7 +81,10 @@ export default function ProfileScreen({ navigation }) {
 
   return (
 
-    <SafeAreaView style={styles.container}>
+    <SafeAreaView
+  style={styles.container}
+  edges={['left', 'right', 'bottom']}
+>
 
       
       <View style={styles.header}>
@@ -235,9 +238,9 @@ const styles = StyleSheet.create({
   header: {
     flexDirection: 'row',
     alignItems: 'center',
-    paddingHorizontal: 20,
-    paddingVertical: 15,
     backgroundColor: '#7876aaff',
+    paddingHorizontal: 20,
+    paddingVertical: 18,
     borderBottomLeftRadius: 25,
     borderBottomRightRadius: 25,
     elevation: 5,

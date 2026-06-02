@@ -150,9 +150,9 @@ const styles = StyleSheet.create({
   },
 
   menuButton: {
-    width: 45,
-    height: 45,
-    borderRadius: 22,
+    width: 42,
+    height: 42,
+    borderRadius: 21,
     backgroundColor: 'rgba(255,255,255,0.2)',
     justifyContent: 'center',
     alignItems: 'center',

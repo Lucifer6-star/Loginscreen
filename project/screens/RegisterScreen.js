@@ -190,7 +190,21 @@ export default function RegisterScreen({
           placeholder="Enter Name"
           placeholderTextColor="#ddd"
           value={name}
-          onChangeText={setName}
+
+
+          onChangeText={(text) => {
+
+             const formattedName = text.split(' ').map(
+        word =>
+                 word.charAt(0).toUpperCase() +
+                 word.slice(1)
+              ).join(' ');
+              setName(formattedName);
+            }
+          }
+
+
+
           style={{
             width: 300,
             backgroundColor:
