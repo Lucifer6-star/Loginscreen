@@ -73,7 +73,7 @@ export default function HomeScreen({
 
         <ActivityIndicator
           size="large"
-          color="#4A90E2"
+          color="#7876aa"
         />
 
       </View>
@@ -84,7 +84,7 @@ export default function HomeScreen({
 
     <View style={styles.container}>
 
-      
+      {/* Header */}
       <View style={styles.header}>
 
         <TouchableOpacity
@@ -108,7 +108,7 @@ export default function HomeScreen({
 
       </View>
 
-      
+      {/* Main Content */}
       <View style={styles.center}>
 
         <Text style={styles.welcome}>
@@ -118,6 +118,79 @@ export default function HomeScreen({
         <Text style={styles.userName}>
           {userName || 'User'}
         </Text>
+
+        {/* First Row */}
+        <View style={styles.cardContainer}>
+
+          <TouchableOpacity style={styles.card}
+          onPress={()=> navigation.navigate('Profile')}
+          >
+
+            <Ionicons
+              name="person"
+              size={35}
+              color="#7876aa"
+            />
+
+            <Text style={styles.cardText}>
+              Profile
+            </Text>
+
+          </TouchableOpacity>
+
+          <TouchableOpacity style={styles.card}
+          onPress={()=> navigation.navigate('Settings')}
+          >
+
+            <Ionicons
+              name="settings"
+              size={35}
+              color="#7876aa"
+            />
+
+            <Text style={styles.cardText}>
+              Settings
+            </Text>
+
+          </TouchableOpacity>
+
+        </View>
+
+        {/* Second Row */}
+        <View style={styles.cardContainer}>
+
+          <TouchableOpacity style={styles.card}>
+
+            <Ionicons
+              name="notifications"
+              size={35}
+              color="#7876aa"
+            />
+
+            <Text style={styles.cardText}>
+              Alerts
+            </Text>
+
+          </TouchableOpacity>
+
+          <TouchableOpacity style={styles.card}>
+
+            <Ionicons
+              name="help-circle"
+              size={35}
+              color="#7876aa"
+            />
+
+            <Text style={styles.cardText}>
+              Help
+            </Text>
+
+          </TouchableOpacity>
+
+        </View>
+
+
+   <View style={styles.box}></View>
 
       </View>
 
@@ -141,7 +214,7 @@ const styles = StyleSheet.create({
   header: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#7876aaff',
+    backgroundColor: '#7876aa',
     paddingHorizontal: 20,
     paddingVertical: 18,
     borderBottomLeftRadius: 25,
@@ -167,21 +240,62 @@ const styles = StyleSheet.create({
 
   center: {
     flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
     padding: 20,
   },
 
   welcome: {
-    fontSize: 30,
+    fontSize: 28,
     color: '#555',
-    marginBottom: 10,
+    marginTop: 20,
   },
 
   userName: {
-    fontSize: 38,
+    fontSize: 36,
     fontWeight: 'bold',
     color: '#222',
+    marginBottom: 30,
   },
+
+  cardContainer: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    marginBottom: 20,
+  },
+
+  card: {
+    width: '47%',
+    backgroundColor: '#fff',
+    borderRadius: 20,
+    paddingVertical: 30,
+    justifyContent: 'center',
+    alignItems: 'center',
+    elevation: 5,
+  },
+
+  cardText: {
+    marginTop: 12,
+    fontSize: 16,
+    fontWeight: '600',
+    color: '#333',
+  },
+
+box: {
+  width: '95%',
+  height: 250,
+
+  backgroundColor: '#fff',
+
+  borderRadius: 20,
+
+  padding: 20,
+
+  marginTop: 20,
+  alignSelf: 'center',
+
+  justifyContent: 'center',
+  alignItems: 'center',
+
+  elevation: 5,
+}
 
 });

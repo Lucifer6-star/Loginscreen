@@ -128,6 +128,20 @@ export default function CustomDrawer({
         </Text>
       </TouchableOpacity>
 
+
+            <TouchableOpacity
+        style={styles.button}
+        onPress={() =>
+          navigation.navigate('BottomTabs', {
+            screen: 'Settings',
+          })
+        }
+      >
+        <Text style={styles.text}>
+          settings
+        </Text>
+      </TouchableOpacity>
+
       
       <TouchableOpacity
         style={[styles.button, styles.logout]}
