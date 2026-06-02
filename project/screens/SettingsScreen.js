@@ -11,7 +11,6 @@ import {
   TouchableOpacity,
   Alert,
   ActivityIndicator,
-  ScrollView,
 } from 'react-native';
 
 import Ionicons from '@react-native-vector-icons/ionicons';
@@ -35,8 +34,9 @@ export default function SettingsScreen({
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
 
-  const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
+
+
 
   // ==========================================
   // FETCH USER DATA
@@ -53,9 +53,7 @@ export default function SettingsScreen({
 
       const user = auth.currentUser;
 
-      if (!user) {
-        return;
-      }
+      if (!user) return;
 
       const docRef = doc(
         db,
@@ -69,12 +67,11 @@ export default function SettingsScreen({
 
         const userData = docSnap.data();
 
-        console.log(userData);
-
         setName(userData?.name || '');
 
         setEmail(userData?.email || '');
 
+        // YOUR FIREBASE FIELD IS "mobile"
         setPhone(userData?.mobile || '');
       }
 
@@ -84,16 +81,6 @@ export default function SettingsScreen({
         'Fetch Error:',
         error
       );
-
-      Alert.alert(
-        'Error',
-        'Failed to fetch user data'
-      );
-
-    } finally {
-
-      setLoading(false);
-
     }
   };
 
@@ -104,7 +91,6 @@ export default function SettingsScreen({
   // ==========================================
   const updateUser = async () => {
 
-    // VALIDATION
     if (!name.trim()) {
 
       Alert.alert(
@@ -141,9 +127,7 @@ export default function SettingsScreen({
 
       const user = auth.currentUser;
 
-      if (!user) {
-        return;
-      }
+      if (!user) return;
 
       const docRef = doc(
         db,
@@ -188,26 +172,6 @@ export default function SettingsScreen({
 
 
   // ==========================================
-  // LOADING SCREEN
-  // ==========================================
-  if (loading) {
-
-    return (
-
-      <View style={styles.loaderContainer}>
-
-        <ActivityIndicator
-          size="large"
-          color="#7876aa"
-        />
-
-      </View>
-    );
-  }
-
-
-
-  // ==========================================
   // UI
   // ==========================================
   return (
@@ -239,110 +203,75 @@ export default function SettingsScreen({
 
 
       {/* CONTENT */}
-      <ScrollView
-        showsVerticalScrollIndicator={false}
-      >
+      <View style={styles.content}>
 
-        <View style={styles.content}>
-
-          <Text style={styles.heading}>
-            Edit Profile
-          </Text>
+        <Text style={styles.heading}>
+          Edit Profile
+        </Text>
 
 
 
-          {/* NAME INPUT */}
-          <View style={styles.inputContainer}>
+        {/* NAME */}
+        <TextInput
+          placeholder="Enter Name"
+          value={name}
+          onChangeText={setName}
+          style={styles.input}
+          placeholderTextColor="#999"
+        />
 
-            <Ionicons
-              name="person-outline"
-              size={22}
-              color="#666"
+
+
+        {/* EMAIL */}
+        <TextInput
+          placeholder="Enter Email"
+          value={email}
+          onChangeText={setEmail}
+          style={styles.input}
+          keyboardType="email-address"
+          autoCapitalize="none"
+          placeholderTextColor="#999"
+        />
+
+
+
+        {/* PHONE */}
+        <TextInput
+          placeholder="Enter Phone"
+          value={phone}
+          onChangeText={setPhone}
+          style={styles.input}
+          keyboardType="phone-pad"
+          placeholderTextColor="#999"
+        />
+
+
+
+        {/* BUTTON */}
+        <TouchableOpacity
+          style={styles.button}
+          onPress={updateUser}
+          activeOpacity={0.8}
+          disabled={saving}
+        >
+
+          {saving ? (
+
+            <ActivityIndicator
+              color="#fff"
             />
 
-            <TextInput
-              placeholder="Enter Name"
-              value={name}
-              onChangeText={setName}
-              style={styles.input}
-              placeholderTextColor="#999"
-            />
+          ) : (
 
-          </View>
+            <Text style={styles.buttonText}>
+              Save Changes
+            </Text>
 
+          )}
 
+        </TouchableOpacity>
 
-          {/* EMAIL INPUT */}
-          <View style={styles.inputContainer}>
-
-            <Ionicons
-              name="mail-outline"
-              size={22}
-              color="#666"
-            />
-
-            <TextInput
-              placeholder="Enter Email"
-              value={email}
-              onChangeText={setEmail}
-              style={styles.input}
-              keyboardType="email-address"
-              autoCapitalize="none"
-              placeholderTextColor="#999"
-            />
-
-          </View>
-
-
-
-          {/* PHONE INPUT */}
-          <View style={styles.inputContainer}>
-
-            <Ionicons
-              name="call-outline"
-              size={22}
-              color="#666"
-            />
-
-            <TextInput
-              placeholder="Enter Phone"
-              value={phone}
-              onChangeText={setPhone}
-              style={styles.input}
-              keyboardType="phone-pad"
-              placeholderTextColor="#999"
-            />
-
-          </View>
-
-
-
-          {/* SAVE BUTTON */}
-          <TouchableOpacity
-            style={styles.button}
-            onPress={updateUser}
-            disabled={saving}
-          >
-
-            {saving ? (
-
-              <ActivityIndicator
-                color="#fff"
-              />
-
-            ) : (
-
-              <Text style={styles.buttonText}>
-                Save Changes
-              </Text>
-
-            )}
-
-          </TouchableOpacity>
-
-        </View>
-
-      </ScrollView>
+      </View>
 
     </View>
   );
@@ -362,22 +291,12 @@ const styles = StyleSheet.create({
 
 
 
-  loaderContainer: {
-    flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-    backgroundColor: '#F5F7FA',
-  },
-
-
-
   header: {
     flexDirection: 'row',
     alignItems: 'center',
     backgroundColor: '#7876aa',
     paddingHorizontal: 20,
-    paddingTop: 55,
-    paddingBottom: 20,
+    paddingVertical: 18,
     borderBottomLeftRadius: 25,
     borderBottomRightRadius: 25,
     elevation: 5,
@@ -421,22 +340,13 @@ const styles = StyleSheet.create({
 
 
 
-  inputContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
+  input: {
     backgroundColor: '#fff',
+    height: 55,
     borderRadius: 15,
     paddingHorizontal: 15,
     marginBottom: 20,
     elevation: 3,
-    height: 58,
-  },
-
-
-
-  input: {
-    flex: 1,
-    marginLeft: 10,
     fontSize: 16,
     color: '#000',
   },

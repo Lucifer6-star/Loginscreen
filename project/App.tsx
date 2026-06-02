@@ -10,6 +10,10 @@ import LoginScreen from './screens/LoginScreen';
 
 import RegisterScreen from './screens/RegisterScreen';
 
+import { enableScreens } from 'react-native-screens';
+
+enableScreens(true);
+
 const Stack = createNativeStackNavigator();
 
 export default function App() {

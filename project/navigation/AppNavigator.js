@@ -18,151 +18,139 @@ const Stack = createNativeStackNavigator();
 
 
 
-// ==========================================
+// =====================================
 // COMMON STACK OPTIONS
-// ==========================================
-const stackOptions = {
+// =====================================
+const commonStackOptions = {
   headerShown: false,
+
+  animation: 'slide_from_right',
+
+  animationDuration: 200,
+
+  gestureEnabled: true,
 };
 
 
 
-// ==========================================
-// REUSABLE STACK CREATOR
-// ==========================================
-function createStack(screens) {
+// =====================================
+// HOME STACK
+// =====================================
+function HomeStack() {
 
-  return function StackNavigator() {
+  return (
 
-    return (
+    <Stack.Navigator screenOptions={commonStackOptions}>
 
-      <Stack.Navigator
-        screenOptions={stackOptions}
-      >
+      <Stack.Screen
+        name="HomeMain"
+        component={HomeScreen}
+      />
 
-        {screens.map((screen, index) => (
+      <Stack.Screen
+        name="Settings"
+        component={SettingsScreen}
+      />
 
-          <Stack.Screen
-            key={index}
-            name={screen.name}
-            component={screen.component}
-          />
+    </Stack.Navigator>
 
-        ))}
-
-      </Stack.Navigator>
-
-    );
-  };
+  );
 }
 
 
 
-// ==========================================
-// HOME STACK
-// ==========================================
-const HomeStack = createStack([
-  {
-    name: 'HomeMain',
-    component: HomeScreen,
-  },
-
-  {
-    name: 'Settings',
-    component: SettingsScreen,
-  },
-]);
-
-
-
-// ==========================================
+// =====================================
 // PROFILE STACK
-// ==========================================
-const ProfileStack = createStack([
-  {
-    name: 'ProfileMain',
-    component: ProfileScreen,
-  },
+// =====================================
+function ProfileStack() {
 
-  {
-    name: 'Settings',
-    component: SettingsScreen,
-  },
-]);
+  return (
 
+    <Stack.Navigator screenOptions={commonStackOptions}>
 
+      <Stack.Screen
+        name="ProfileMain"
+        component={ProfileScreen}
+      />
 
-// ==========================================
-// TAB CONFIG
-// ==========================================
-const tabs = [
-  {
-    name: 'Home',
-    component: HomeStack,
-    icon: 'home',
-  },
+      <Stack.Screen
+        name="Settings"
+        component={SettingsScreen}
+      />
 
-  {
-    name: 'Profile',
-    component: ProfileStack,
-    icon: 'person',
-  },
-];
+    </Stack.Navigator>
+
+  );
+}
 
 
 
-// ==========================================
+// =====================================
 // BOTTOM TABS
-// ==========================================
+// =====================================
 function BottomTabs() {
 
   return (
 
     <Tab.Navigator
-      screenOptions={({ route }) => {
 
-        const currentTab = tabs.find(
-          tab => tab.name === route.name
-        );
+      screenOptions={({ route }) => ({
 
-        return {
+        headerShown: false,
 
-          headerShown: false,
+        tabBarHideOnKeyboard: true,
 
-          // RESET STACK WHEN TAB CHANGES
-          popToTopOnBlur: true,
+        lazy: true,
 
-          tabBarActiveTintColor: '#4A90E2',
+        freezeOnBlur: true,
 
-          tabBarInactiveTintColor: 'gray',
+        popToTopOnBlur: true,
 
-          tabBarStyle: {
-            height: 60,
-            paddingBottom: 5,
-          },
+        tabBarActiveTintColor: '#4A90E2',
 
-          tabBarIcon: ({ color, size }) => (
+        tabBarInactiveTintColor: 'gray',
 
+        tabBarStyle: {
+          height: 60,
+          paddingBottom: 6,
+          paddingTop: 5,
+        },
+
+        tabBarLabelStyle: {
+          fontSize: 12,
+        },
+
+        tabBarIcon: ({ color, size, focused }) => {
+
+          let iconName;
+
+          if (route.name === 'Home') {
+            iconName = focused ? 'home' : 'home-outline';
+          } else if (route.name === 'Profile') {
+            iconName = focused ? 'person' : 'person-outline';
+          }
+
+          return (
             <Ionicons
-              name={currentTab.icon}
+              name={iconName}
               size={size}
               color={color}
             />
+          );
+        },
 
-          ),
-        };
-      }}
+      })}
     >
 
-      {tabs.map((tab, index) => (
+      <Tab.Screen
+        name="Home"
+        component={HomeStack}
+      />
 
-        <Tab.Screen
-          key={index}
-          name={tab.name}
-          component={tab.component}
-        />
-
-      ))}
+      <Tab.Screen
+        name="Profile"
+        component={ProfileStack}
+      />
 
     </Tab.Navigator>
 
@@ -171,20 +159,27 @@ function BottomTabs() {
 
 
 
-// ==========================================
-// DRAWER
-// ==========================================
+// =====================================
+// DRAWER NAVIGATION
+// =====================================
 export default function AppNavigator() {
 
   return (
 
     <Drawer.Navigator
+
       drawerContent={(props) => (
         <CustomDrawer {...props} />
       )}
 
       screenOptions={{
         headerShown: false,
+
+        swipeEnabled: true,
+
+        drawerType: 'slide',
+
+        overlayColor: 'rgba(0,0,0,0.3)',
       }}
     >
 
